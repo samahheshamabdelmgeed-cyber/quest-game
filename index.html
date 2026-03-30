@@ -1,31 +1,98 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>APEX SYSTEMS — Learn IT</title>Lovable App</title>
-    <meta name="description" content="Lovable Generated Project">
-    <meta name="author" content="Lovable" />
-
-    <!-- TODO: Update og:title to match your application name -->
-    
-    
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/44ea48e3-f870-4b1f-b35b-9e1c719305f2/id-preview-79f9bc21--5234ea80-d229-4c53-ba85-f021b0689405.lovable.app-1774839317680.png">
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/44ea48e3-f870-4b1f-b35b-9e1c719305f2/id-preview-79f9bc21--5234ea80-d229-4c53-ba85-f021b0689405.lovable.app-1774839317680.png">
-    <meta property="og:title" content="APEX SYSTEMS — Learn IT">
-  <meta name="twitter:title" content="APEX SYSTEMS — Learn IT">
-  <meta property="og:description" content="Lovable Generated Project">
-  <meta name="twitter:description" content="Lovable Generated Project">
-  <script type="module" crossorigin src="./assets/index-BmxX0wOO.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C7q4cqNl.css">
-</head>
-
+    <title>Quest Game | APEX Instinct</title>
+    <meta
+      name="description"
+      content="لعبة عربية تفاعلية سينمائية تحدد المسار التقني الأنسب للاعب داخل عالم APEX."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Changa:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
   <body>
-    <div id="root"></div>
+    <div class="app-shell">
+      <div id="backgroundLayer" class="background-layer"></div>
+      <div class="grid-overlay"></div>
+      <div id="flashLayer" class="flash-layer"></div>
+      <div id="particleField" class="particle-field"></div>
+
+      <header class="top-hud">
+        <div class="brand-box">
+          <img class="brand-logo" src="./assets/logo.png" alt="APEX" />
+          <div>
+            <div class="brand-eyebrow">APEX Instinct Quest</div>
+            <div class="brand-sub">تجربة قصصية تفاعلية كاملة</div>
+          </div>
+        </div>
+
+        <div class="meter-stack">
+          <div class="meter-card">
+            <div class="meter-label-row">
+              <span>التقدم</span>
+              <span id="progressValue">0%</span>
+            </div>
+            <div class="meter-bar"><div id="progressBar" class="meter-fill progress-fill"></div></div>
+          </div>
+          <div class="meter-card">
+            <div class="meter-label-row">
+              <span>التوتر</span>
+              <span id="tensionValue">0%</span>
+            </div>
+            <div class="meter-bar"><div id="tensionBar" class="meter-fill tension-fill"></div></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="game-stage">
+        <section class="scene-panel">
+          <div class="panel-glow"></div>
+          <div class="scene-head">
+            <div>
+              <div id="sceneKicker" class="scene-kicker"></div>
+              <h1 id="sceneTitle" class="scene-title"></h1>
+              <p id="sceneSubtitle" class="scene-subtitle"></p>
+            </div>
+            <div id="sceneIcon" class="scene-icon"></div>
+          </div>
+
+          <div class="narrative-card">
+            <div class="narrative-topline">
+              <span id="atmosphereText"></span>
+              <span id="microEventText" class="micro-event-chip"></span>
+            </div>
+            <div id="typewriterText" class="typewriter-text"></div>
+          </div>
+
+          <section id="interactionZone" class="interaction-zone hidden"></section>
+          <section id="choicesZone" class="choices-zone"></section>
+        </section>
+
+        <aside class="side-panel">
+          <div class="radar-card">
+            <div class="radar-ring ring-a"></div>
+            <div class="radar-ring ring-b"></div>
+            <div class="radar-ring ring-c"></div>
+            <div id="radarCenterIcon" class="radar-center"></div>
+            <div class="radar-label">البث الحي</div>
+          </div>
+
+          <div class="mini-cards" id="coursePreview"></div>
+
+          <div class="control-row">
+            <button id="restartButton" class="ghost-button">إعادة اللعب</button>
+            <button id="resumeButton" class="ghost-button hidden">استكمال التقدم</button>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
   </body>
 </html>
